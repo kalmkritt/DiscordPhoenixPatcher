@@ -1,12 +1,8 @@
 # Discord-Phoenix
 
-Hey! It's krit, i hope you have a great time using Phoenix! Original project [here](https://github.com/Vendicated/DiscordPhoenixPatcher/)
+Hey! It's krit, i hope you have a great time using Phoenix!
 
 Instructions below!
-
-A tool to get a working Discord Phoenix build for both desktop and Android platforms.
-
-It downloads Phoenix from Discord's server, then applies a patch to remove the account access gate. The Phoenix build is otherwise identical to the official Discord release, apart from a small compatibility provider that restores Android rich presence (Discord's RPC service still reads a cache the Phoenix client no longer fills on fresh installs).
 
 ## Run the patcher locally
 
