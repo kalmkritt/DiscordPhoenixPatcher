@@ -1,10 +1,53 @@
 # Discord-Phoenix
-Hey! It's krit, the creator of this fixed version. I stumbled upon this and saw that Vendicated's version of the Phoenix patcher, unfortunately doesnt work, it always says "No Phoenix host function references 2026-11-phoenix-app-access or 2026-12-phoenix-app-access-desktop for x86_64.", the issue was that the old patcher still looks for 2026-11-phoenix-app-access / 2026-12-phoenix-app-access-desktop evaluator functions, those references are gone, so this was fixed, now, it finds account-grant lookup, finds the branch that guards the “granted” store, and NOPs that branch, so it works perfectly.
 
-Any issues?
+Hey! It's krit, i hope you have a great time using Phoenix! Original project [here](https://github.com/Vendicated/DiscordPhoenixPatcher/)
 
-Let me know in Issues! ill fix it for you.
+Instructions below!
 
-x64
+A tool to get a working Discord Phoenix build for both desktop and Android platforms.
 
-Linux and Windows
+It downloads Phoenix from Discord's server, then applies a patch to remove the account access gate. The Phoenix build is otherwise identical to the official Discord release, apart from a small compatibility provider that restores Android rich presence (Discord's RPC service still reads a cache the Phoenix client no longer fills on fresh installs).
+
+## Run the patcher locally
+
+1. Install [Node.js](https://nodejs.org/en/download) 24 or newer.
+2. Download the source code and extract it.
+3. Open a terminal in the extracted folder.
+
+### Building for Desktop
+
+Run the following command. Once done, it will print the folder containing the built app. Move this to a place you can remember, but keep all files together! Open the app by running the appropriate executable for your platform.
+
+```sh
+node scripts/patchDesktop.ts
+```
+
+The desktop patcher enables Experiments in Settings by default. Uncheck the option on the website or pass `--no-experiments` in the CLI to skip it. If the Experiments patch fails, the build continues and shows a warning.
+
+| Platform | Executable inside the output directory |
+| -------- | -------------------------------------- |
+| Linux    | `DiscordDevelopment`                   |
+| macOS    | `Discord Development.app`              |
+| Windows  | `DiscordDevelopment.exe`               |
+
+To patch an already downloaded `full.distro` instead of downloading it again (works offline):
+
+```sh
+node scripts/patchDesktop.ts --input full.distro --sha256 sha256-... --output discord-phoenix
+```
+
+### Enabling Experiments
+
+You can also just enable experiments without patching the gate. This is useful if you already have Phoenix access and just want to enable Experiments.
+
+```sh
+node scripts/patchExperimentSettings.ts ./DiscordPhoenix.AppImage ./output
+```
+
+### Building for Android
+
+Run the following command. Adjust the architecture, density, package name, and output file as needed.
+
+```sh
+node scripts/patchAndroid.ts --architecture arm64_v8a --density xxhdpi --language en --package com.discord.phoenix --output phoenix.apk
+```
