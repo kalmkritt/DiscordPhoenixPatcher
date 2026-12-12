@@ -4,7 +4,7 @@ Hey! It's krit, i hope you have a great time using Phoenix!
 
 Instructions below!
 
-## Run the patcher locally
+## Run it locally
 
 1. Install [Node.js](https://nodejs.org/en/download) 24 or newer.
 2. Download the source code and extract it.
@@ -18,32 +18,8 @@ Run the following command. Once done, it will print the folder containing the bu
 node scripts/patchDesktop.ts
 ```
 
-The desktop patcher enables Experiments in Settings by default. Uncheck the option on the website or pass `--no-experiments` in the CLI to skip it. If the Experiments patch fails, the build continues and shows a warning.
-
 | Platform | Executable inside the output directory |
 | -------- | -------------------------------------- |
 | Linux    | `DiscordDevelopment`                   |
 | macOS    | `Discord Development.app`              |
 | Windows  | `DiscordDevelopment.exe`               |
-
-To patch an already downloaded `full.distro` instead of downloading it again (works offline):
-
-```sh
-node scripts/patchDesktop.ts --input full.distro --sha256 sha256-... --output discord-phoenix
-```
-
-### Enabling Experiments
-
-You can also just enable experiments without patching the gate. This is useful if you already have Phoenix access and just want to enable Experiments.
-
-```sh
-node scripts/patchExperimentSettings.ts ./DiscordPhoenix.AppImage ./output
-```
-
-### Building for Android
-
-Run the following command. Adjust the architecture, density, package name, and output file as needed.
-
-```sh
-node scripts/patchAndroid.ts --architecture arm64_v8a --density xxhdpi --language en --package com.discord.phoenix --output phoenix.apk
-```
